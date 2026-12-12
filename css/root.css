@@ -1,0 +1,29 @@
+/* Variables only. Colors, sizes and times are defined here and nowhere else. */
+:root {
+  /* Colors (taken from the game graphics) */
+  --color-primary: #ff9a00;
+  --color-primary-hover: #ffb733;
+  --color-gold: #ffd400;
+  --color-brown: #7a2a0a;
+  --color-cream: #fff4d6;
+  --color-sky: #0a9fc8;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-overlay: rgba(0, 0, 0, 0.6);
+  --color-touch: rgba(255, 244, 214, 0.55);
+  --color-touch-active: rgba(255, 154, 0, 0.85);
+
+  /* Sizes */
+  --font-family: "Boogaloo", "Comic Sans MS", system-ui, sans-serif;
+  --font-size: 20px;
+  --font-size-small: 16px;
+  --font-size-title: 36px;
+  --touch-target: 48px;
+  --touch-button: 64px;
+  --radius: 14px;
+  --gap: 12px;
+  --page-padding: 16px;
+
+  /* Time: clickable things animate between 75 and 125 ms */
+  --transition: 100ms ease-in-out;
+}
