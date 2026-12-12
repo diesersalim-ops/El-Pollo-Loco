@@ -1,0 +1,7 @@
+/* Only @import lines. All rules live in css/. */
+@import url("./css/root.css");
+@import url("./css/standard.css");
+@import url("./css/start.css");
+@import url("./css/game.css");
+@import url("./css/dialog.css");
+@import url("./css/notice.css");
