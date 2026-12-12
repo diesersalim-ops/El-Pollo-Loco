@@ -1,0 +1,30 @@
+/* Legal notice page: a readable card on a dark background, scrolls when needed. */
+.impressum-body {
+  min-height: 100vh;
+  padding: var(--page-padding);
+  background: var(--color-brown);
+}
+
+.impressum {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px;
+  border-radius: var(--radius);
+  background-color: var(--color-cream);
+  color: var(--color-brown);
+  line-height: 1.5;
+}
+
+.impressum h1,
+.impressum h2 {
+  margin: var(--gap) 0 6px;
+}
+
+.impressum p {
+  margin-bottom: var(--gap);
+  font-size: var(--font-size-small);
+}
+
+.impressum a {
+  color: var(--color-brown);
+}

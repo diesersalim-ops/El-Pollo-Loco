@@ -1,0 +1,131 @@
+/* Game screen: a 16:9 stage that fills the screen, touch buttons and the end screen. */
+.game {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background-color: var(--color-black);
+}
+
+.stage {
+  position: relative;
+  width: min(100vw, calc(100vh * 16 / 9));
+  width: min(100vw, calc(100dvh * 16 / 9));
+  aspect-ratio: 16 / 9;
+}
+
+.stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.touch {
+  display: none;
+  position: absolute;
+  bottom: 12px;
+  gap: var(--gap);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.touch--left {
+  left: 12px;
+}
+
+.touch--right {
+  right: 12px;
+}
+
+.touch__button {
+  display: grid;
+  place-items: center;
+  width: var(--touch-button);
+  height: var(--touch-button);
+  border: unset;
+  border-radius: 50%;
+  background-color: var(--color-touch);
+  color: var(--color-brown);
+  cursor: pointer;
+  touch-action: none;
+  transition: background-color var(--transition);
+}
+
+.touch__button:active {
+  background-color: var(--color-touch-active);
+}
+
+/* The end screen covers the game: the touch buttons are hidden then. */
+[data-view="end"] .touch {
+  display: none !important;
+}
+
+/* Touch buttons only on tablets and phones. */
+@media (pointer: coarse), (max-width: 1024px) {
+  .touch {
+    display: flex;
+  }
+}
+
+.end {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-overlay);
+}
+
+.end__box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap);
+  max-height: 100vh;
+  padding: var(--page-padding);
+  text-align: center;
+}
+
+.end__image {
+  max-width: 90vw;
+  max-height: 55vh;
+  object-fit: contain;
+}
+
+.end__box--lost {
+  width: 100%;
+  height: 100%;
+  justify-content: flex-end;
+  padding-bottom: 6vh;
+}
+
+.end__box--lost .end__image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+}
+
+.end__text,
+.end__buttons {
+  position: relative;
+  z-index: 1;
+}
+
+.end__text {
+  font-size: var(--font-size-title);
+  color: var(--color-gold);
+}
+
+.end__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
+}

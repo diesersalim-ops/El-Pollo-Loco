@@ -1,0 +1,106 @@
+/* Reset, font, buttons and helpers used on every page. */
+@font-face {
+  font-family: "Boogaloo";
+  src: url("../assets/fonts/Boogaloo-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  background-color: var(--color-black);
+  color: var(--color-cream);
+  font-family: var(--font-family);
+  font-size: var(--font-size);
+}
+
+.app-body {
+  overflow: hidden;
+}
+
+a {
+  color: var(--color-gold);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 160px;
+  min-height: var(--touch-target);
+  padding: 0 24px;
+  border: unset;
+  border-radius: var(--radius);
+  background-color: var(--color-cream);
+  box-shadow: 0 4px 0 var(--color-brown);
+  color: var(--color-brown);
+  font-family: inherit;
+  font-size: var(--font-size);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--transition), transform var(--transition);
+}
+
+.button:hover {
+  background-color: var(--color-gold);
+}
+
+.button:active {
+  transform: translateY(2px);
+}
+
+.button--primary {
+  background-color: var(--color-primary);
+}
+
+.button--primary:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  border: unset;
+  border-radius: 50%;
+  background-color: var(--color-cream);
+  box-shadow: 0 3px 0 var(--color-brown);
+  color: var(--color-brown);
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+
+.icon-button:hover {
+  background-color: var(--color-gold);
+}
+
+.icon-button svg,
+.touch__button svg {
+  width: 60%;
+  height: 60%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

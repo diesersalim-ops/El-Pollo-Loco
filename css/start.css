@@ -1,0 +1,41 @@
+/* Start page: the title picture fills the screen, the buttons sit at the bottom. */
+.start {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: var(--page-padding);
+  padding-bottom: clamp(6px, 1.5vh, 24px);
+  background: var(--color-sky) url("../img/screens/start.png") center / cover no-repeat;
+}
+
+.start__panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap);
+}
+
+.toolbar {
+  position: fixed;
+  top: 8px;
+  left: 50%;
+  z-index: 10;
+  display: flex;
+  gap: var(--gap);
+  transform: translateX(-50%);
+}
+
+.icon-button__cross {
+  display: none;
+}
+
+[data-muted="true"] .icon-button__waves {
+  display: none;
+}
+
+[data-muted="true"] .icon-button__cross {
+  display: block;
+}

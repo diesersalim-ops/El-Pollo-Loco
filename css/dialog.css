@@ -1,0 +1,46 @@
+/* Help dialog (story and keys). It closes with the X or a click next to it. */
+.dialog {
+  max-width: min(92vw, 640px);
+  max-height: 92vh;
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: unset;
+  border-radius: var(--radius);
+  background-color: var(--color-cream);
+  color: var(--color-brown);
+}
+
+.dialog::backdrop {
+  background-color: var(--color-overlay);
+}
+
+.dialog__body {
+  position: relative;
+  padding: 20px 64px 20px 24px;
+}
+
+.dialog__body h2,
+.dialog__body h3 {
+  margin: var(--gap) 0 6px;
+}
+
+.dialog__body p,
+.keys {
+  margin-bottom: var(--gap);
+  font-size: var(--font-size-small);
+  line-height: 1.4;
+}
+
+.dialog__close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background-color: var(--color-primary);
+}
+
+.keys th {
+  padding-right: var(--gap);
+  text-align: left;
+  white-space: nowrap;
+}
