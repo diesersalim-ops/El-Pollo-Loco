@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>El Pollo Loco</title>
+    <meta name="description" content="El Pollo Loco: ein Jump-and-Run-Spiel im Browser." />
+    <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./style.css" />
+    <script defer src="./js/gameConfig.js"></script>
+    <script defer src="./js/frames.js"></script>
+    <script defer src="./classes/drawableObject.class.js"></script>
+    <script defer src="./classes/movableObject.class.js"></script>
+    <script defer src="./classes/character.class.js"></script>
+    <script defer src="./classes/chicken.class.js"></script>
+    <script defer src="./classes/endboss.class.js"></script>
+    <script defer src="./classes/throwableObject.class.js"></script>
+    <script defer src="./classes/collectable.class.js"></script>
+    <script defer src="./classes/statusBar.class.js"></script>
+    <script defer src="./classes/level.class.js"></script>
+    <script defer src="./classes/keyboard.class.js"></script>
+    <script defer src="./classes/soundManager.class.js"></script>
+    <script defer src="./classes/world.class.js"></script>
+    <script defer src="./js/level1.js"></script>
+    <script defer src="./templates/endscreenTemplate.js"></script>
+    <script defer src="./js/game.js"></script>
+    <script defer src="./js/script.js"></script>
+  </head>
+  <body class="app-body">
+    <main class="app" id="app" data-view="start">
+      <section class="start" id="startScreen" aria-label="Startseite">
+        <h1 class="visually-hidden">El Pollo Loco</h1>
+        <div class="start__panel">
+          <button class="button button--primary" data-action="start">Spiel starten</button>
+          <button class="button" data-action="openHelp">Spielanleitung</button>
+          <a class="button" href="./html/impressum.html">Impressum</a>
+        </div>
+      </section>
+
+      <section class="game" id="gameScreen" aria-label="Spiel" hidden>
+        <div class="stage">
+          <canvas id="canvas" width="1280" height="720" aria-label="Spielfeld"></canvas>
+          <div class="touch touch--left">
+            <button class="touch__button" data-key="left" aria-label="Nach links laufen">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" /></svg>
+            </button>
+            <button class="touch__button" data-key="right" aria-label="Nach rechts laufen">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8" /></svg>
+            </button>
+          </div>
+          <div class="touch touch--right">
+            <button class="touch__button" data-key="throw" aria-label="Flasche werfen">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4v4l2 3v10a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V10l2-3z" /></svg>
+            </button>
+            <button class="touch__button" data-key="up" aria-label="Springen">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 15 7-8 7 8" /></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="end" id="endScreen" aria-label="Spielende" hidden></section>
+
+      <div class="toolbar">
+        <button class="icon-button" data-action="toggleMute" aria-label="Ton aus oder an" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9v6h4l5 4V5L8 9z" />
+            <path class="icon-button__waves" d="M16 9a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12" />
+            <path class="icon-button__cross" d="m16 9 5 6m0-6-5 6" />
+          </svg>
+        </button>
+        <button class="icon-button" data-action="toggleFullscreen" aria-label="Vollbild an oder aus">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
+        </button>
+      </div>
+    </main>
+
+    <dialog class="dialog" id="helpDialog" aria-labelledby="helpTitle">
+      <div class="dialog__body">
+        <button class="icon-button dialog__close" data-action="closeHelp" aria-label="Schließen">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+        <h2 id="helpTitle">Spielanleitung</h2>
+        <h3>Story</h3>
+        <p>Pepe ist wütend: Die verrückten Hühner der Wüste haben seine scharfe Salsa gestohlen. Sammle Münzen und Salsa-Flaschen, springe den Hühnern auf den Kopf und besiege die riesige Henne am Ende der Wüste.</p>
+        <h3>Steuerung</h3>
+        <table class="keys">
+          <tr><th scope="row">← →</th><td>Pepe läuft links und rechts</td></tr>
+          <tr><th scope="row">Leertaste oder ↑</th><td>Pepe springt</td></tr>
+          <tr><th scope="row">D</th><td>Pepe wirft eine Salsa-Flasche</td></tr>
+          <tr><th scope="row">Handy und Tablet</th><td>Tippe auf die Knöpfe am unteren Rand</td></tr>
+        </table>
+        <p>Lauf Hühnern von der Seite in die Arme, und Pepe verliert Energie. Springe von oben auf sie, und sie sind erledigt.</p>
+      </div>
+    </dialog>
+
+    <div class="notice" id="rotateNotice" role="alert">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2" /><path d="M20 8a9 9 0 0 1 0 8m0 0 2-2m-2 2-2-1" /></svg>
+      <p>Drehe dein Gerät, um zu spielen.</p>
+    </div>
+  </body>
+</html>
