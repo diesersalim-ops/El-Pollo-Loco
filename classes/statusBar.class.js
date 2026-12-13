@@ -48,7 +48,7 @@ class StatusBar extends DrawableObject {
      * @param {CanvasRenderingContext2D} ctx drawing context
      */
     drawFill(ctx) {
-        if (this.percent <= 0 || !this.fullImg.complete) return;
+        if (this.percent <= 0 || !this.fullImg.complete || this.fullImg.naturalWidth === 0) return;
         const fraction = this.percent >= 100 ? 1 : this.fillFrom + (0.976 - this.fillFrom) * this.percent / 100;
         ctx.save();
         ctx.beginPath();
