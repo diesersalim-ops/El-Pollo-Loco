@@ -18,15 +18,18 @@ Wenn das Spiel gestartet wird bedient man es mit der Maus.
 - Töne: selbst erzeugt mit `werkzeuge/soundsErzeugen.cjs`
 - Schrift: Boogaloo, SIL Open Font License 1.1 (Lizenztext: `assets/fonts/OFL.txt`)
 
-## Prüfen (nur Entwicklung, braucht Node und Playwright)
-| Befehl | Was er belegt |
-|---|---|
-| `node pruefen/pruefen.cjs .` | Regeln der Checkliste: Funktionslänge, JSDoc, Dateigröße, Ordner, Leerzeilen, Pfade, Konsole, Farben |
-| `node pruefen/seiten.cjs . [--alle-browser]` | Start und Impressum in 10 Größen (320 bis 2560 px, Handy quer, Tablet): Konsole, 404, Balken, Schrift, Tippflächen |
-| `node pruefen/spielLogik.cjs . [--alle-browser]` | Spiel mit exakten Ticks: Sammeln, Statusleisten, Treffer, Sprung auf Gegner, Schlafen, Tod, Boss, Sieg, Niederlage, Neustart, Animationen |
-| `node pruefen/spielOberflaeche.cjs . [--alle-browser]` | Dialog, Impressum, Mute und Local Storage, Hintergrund ohne Lücken, Touch-Knöpfe, Hochformat-Hinweis, alle Größen |
-| `node pruefen/spielBot.cjs .` | Ein Bot spielt das Level: es ist schaffbar und kann verloren gehen |
-| `node pruefen/gegenproben.cjs .` | Baut absichtlich Fehler in eine Kopie ein; der passende Test muss rot werden |
-| `node werkzeuge/soundsErzeugen.cjs` | Erzeugt die Töne neu |
+## Abweichungen vom Lernmaterial
 
-Im Prüfmodus (`index.html?test=1`) steht `window.epl` bereit (Welt, Ton, Tastatur, `step(n)`); ohne `?test=1` ist nichts davon sichtbar.
+Einige Dinge habe ich bewusst anders gelöst, als es im Lernmaterial gezeigt wird. Die Checkliste schreibt hier nichts anderes vor.
+
+Das Spiel läuft nicht mit `setInterval`, sondern mit `requestAnimationFrame` und einem festen Takt von 60 Schritten pro Sekunde. So läuft es auf jedem Bildschirm gleich schnell, und beim Neustart lässt es sich sauber anhalten.
+
+Die Touch-Knöpfe reagieren auf `pointerdown` und `pointerup` statt auf `touchstart` und `touchend`. Damit funktionieren sie mit dem Finger, mit einem Stift und mit der Maus, und ich brauche nur einen Code dafür.
+
+Bei der Tastatur lese ich `event.code` statt `keyCode` aus. `keyCode` gilt als veraltet, und mit `event.code` bleiben die Tasten auch bei einer anderen Tastaturbelegung dieselben.
+
+Die Höhe des Spiels passe ich nur mit CSS an (`100dvh`), nicht mit der Funktion `checkOrientation`. Dadurch brauche ich dafür kein Skript. Ich habe das nicht in Opera getestet, dort kann es also anders aussehen.
+
+Wenn beim Zeichnen ein Bild nicht geladen ist, fange ich den Fehler nicht mit `try … catch` ab. Ich prüfe vorher, ob das Bild geladen ist, und zeichne es sonst gar nicht erst.
+
+Das Titelbild nutzt `contain` statt `cover`, damit der Titel auf keinem Bildschirmformat abgeschnitten wird.
