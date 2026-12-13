@@ -18,7 +18,7 @@ Wenn das Spiel gestartet wird bedient man es mit der Maus.
 - Töne: selbst erzeugt mit `werkzeuge/soundsErzeugen.cjs`
 - Schrift: Boogaloo, SIL Open Font License 1.1 (Lizenztext: `assets/fonts/OFL.txt`)
 
-## Abweichungen vom Lernmaterial
+## Abweichungen
 
 Einige Dinge habe ich bewusst anders gelöst, als es im Lernmaterial gezeigt wird. Die Checkliste schreibt hier nichts anderes vor.
 
