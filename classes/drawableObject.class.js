@@ -35,10 +35,11 @@ class DrawableObject {
 
     /**
      * Draws the current image. When the object looks to the other side, the image is mirrored.
+     * Nothing is drawn while the image is missing, still loading or broken (a broken image would make drawImage throw).
      * @param {CanvasRenderingContext2D} ctx drawing context
      */
     draw(ctx) {
-        if (!this.img || !this.img.complete) return;
+        if (!this.img || !this.img.complete || this.img.naturalWidth === 0) return;
         if (!this.otherDirection) return ctx.drawImage(this.img, this.x, this.y, this.width, this.height);
         ctx.save();
         ctx.translate(this.x + this.width, this.y);
