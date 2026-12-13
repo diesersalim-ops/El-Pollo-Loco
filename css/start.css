@@ -1,4 +1,4 @@
-/* Start page: the title picture fills the screen, the buttons sit at the bottom. */
+/* Start page: the whole title picture is shown (contain, nothing is cut off), sky and ground fill the free space, the buttons sit at the bottom. */
 .start {
   position: fixed;
   inset: 0;
@@ -7,7 +7,7 @@
   justify-content: center;
   padding: var(--page-padding);
   padding-bottom: clamp(6px, 1.5vh, 24px);
-  background: var(--color-sky) url("../img/screens/start.png") center / cover no-repeat;
+  background: url("../img/screens/start.png") center / contain no-repeat, linear-gradient(var(--color-sky) 50%, var(--color-ground) 50%);
 }
 
 .start__panel {
@@ -38,4 +38,23 @@
 
 [data-muted="true"] .icon-button__cross {
   display: block;
+}
+
+/* Low screens (phone in landscape): smaller buttons, so the title stays free. */
+@media (max-height: 480px) {
+  .start {
+    padding-bottom: 4px;
+  }
+
+  .start__panel {
+    gap: 8px;
+  }
+
+  .start__panel .button {
+    min-width: 104px;
+    min-height: 34px;
+    padding: 0 12px;
+    font-size: var(--font-size-small);
+    box-shadow: 0 3px 0 var(--color-brown);
+  }
 }
