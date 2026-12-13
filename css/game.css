@@ -129,3 +129,21 @@
   justify-content: center;
   gap: var(--gap);
 }
+
+/* Low screens (phone in landscape): smaller, see-through touch buttons, so Pepe stays visible behind them. */
+@media (max-height: 480px) {
+  .touch {
+    bottom: 4px;
+    gap: 8px;
+  }
+
+  .touch__button {
+    width: 44px;
+    height: 44px;
+    opacity: 0.6;
+  }
+
+  .touch__button:active {
+    opacity: 1;
+  }
+}
