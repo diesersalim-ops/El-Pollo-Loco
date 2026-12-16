@@ -1,16 +1,27 @@
-/* Game screen: a 16:9 stage that fills the screen, touch buttons and the end screen. */
+/* Game screen: a 16:9 stage that fills the screen, touch buttons and the end screen.
+   Beside the stage (other window shapes) the sky picture of the game continues at the same size as the stage, with a sand strip at the
+   bottom: no black bars and no shapes that could look cut off. Above and below the stage the page shows plain sky and ground. */
 .game {
   position: fixed;
   inset: 0;
   display: grid;
   place-items: center;
-  background-color: var(--color-black);
+  background-color: var(--color-sky);
+  background-image:
+    linear-gradient(transparent 82%, var(--color-sand) 82%, var(--color-ground-mid) 92%, var(--color-ground-dark) 100%),
+    url("../img/5_background/layers/air.png"),
+    linear-gradient(var(--color-sky) 50%, var(--color-ground-dark) 50%);
+  background-size:
+    var(--stage-width) calc(var(--stage-width) * 9 / 16),
+    var(--stage-width) calc(var(--stage-width) * 9 / 16),
+    100% 100%;
+  background-position: center;
+  background-repeat: repeat-x, repeat-x, no-repeat;
 }
 
 .stage {
   position: relative;
-  width: min(100vw, calc(100vh * 16 / 9));
-  width: min(100vw, calc(100dvh * 16 / 9));
+  width: var(--stage-width);
   aspect-ratio: 16 / 9;
 }
 
@@ -20,10 +31,13 @@
   height: 100%;
 }
 
+/* The buttons sit on the screen, not on the 16:9 stage: on a tablet (4:3) the stage floats in the middle and the buttons would
+   rise with it. Fixed to the screen edge they stay flush at the bottom on every device; the safe area keeps them clear of the
+   home bar and the camera notch (viewport-fit=cover in index.html). */
 .touch {
   display: none;
-  position: absolute;
-  bottom: 12px;
+  position: fixed;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
   gap: var(--gap);
   user-select: none;
   -webkit-user-select: none;
@@ -31,11 +45,11 @@
 }
 
 .touch--left {
-  left: 12px;
+  left: calc(12px + env(safe-area-inset-left, 0px));
 }
 
 .touch--right {
-  right: 12px;
+  right: calc(12px + env(safe-area-inset-right, 0px));
 }
 
 .touch__button {
@@ -61,8 +75,8 @@
   display: none !important;
 }
 
-/* Touch buttons only on tablets and phones. */
-@media (pointer: coarse), (max-width: 1024px) {
+/* Touch buttons only on touch devices (phones, tablets), never on a notebook or desktop with a mouse, however narrow the window is. */
+@media (pointer: coarse) {
   .touch {
     display: flex;
   }
@@ -133,7 +147,7 @@
 /* Low screens (phone in landscape): smaller, see-through touch buttons, so Pepe stays visible behind them. */
 @media (max-height: 480px) {
   .touch {
-    bottom: 4px;
+    bottom: calc(4px + env(safe-area-inset-bottom, 0px));
     gap: 8px;
   }
 
