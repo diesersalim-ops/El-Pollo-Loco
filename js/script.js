@@ -21,6 +21,8 @@ function initPage() {
     document.querySelectorAll("[data-action='toggleFullscreen']").forEach(button => { button.hidden = !document.fullscreenEnabled; });
     window.matchMedia(GAME.portraitQuery).addEventListener("change", handleOrientation);
     document.addEventListener("visibilitychange", handleVisibility);
+    fitView();
+    window.addEventListener("resize", fitView);
 }
 
 
