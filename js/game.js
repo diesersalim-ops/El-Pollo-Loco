@@ -20,6 +20,21 @@ function showView(view) {
 }
 
 
+/**
+ * Makes the game view as wide as the window allows (16:9 up to 21:9), so the canvas fills the window without stretching.
+ * A wider view shows more of the level on the right; the height stays 720.
+ */
+function fitView() {
+    const aspect = Math.min(GAME.maxAspect, Math.max(GAME.minAspect, window.innerWidth / window.innerHeight));
+    const width = Math.round(GAME.height * aspect);
+    document.documentElement.style.setProperty("--stage-aspect", String(width / GAME.height));
+    if (width === GAME.width) return;
+    GAME.width = width;
+    document.getElementById("canvas").width = width;
+    if (world) world.fitBars();
+}
+
+
 /** Starts a new game (also used for "play again": no page reload). */
 function startGame() {
     stopGame();
