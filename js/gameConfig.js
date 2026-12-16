@@ -5,6 +5,8 @@
 const GAME = {
     width: 1280,
     height: 720,
+    minAspect: 16 / 9,
+    maxAspect: 21 / 9,
     feetY: 640,
     tickMs: 1000 / 60,
     levelEnd: 9600,
