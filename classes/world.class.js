@@ -152,27 +152,32 @@ class World {
     }
 
 
-    /** Pepe touches a chicken: from above it dies, from the side Pepe is hurt. */
+    /** Pepe touches chickens: a jump on top defeats them, a touch from the side hurts Pepe once per tick, a graze does nothing. */
     checkEnemyContacts() {
         const c = this.character;
         if (c.isDead()) return;
-        for (const enemy of this.level.enemies) {
-            if (enemy.isDead() || !c.isColliding(enemy)) continue;
-            if (this.isStomp(c, enemy)) this.stomp(enemy);
-            else this.hurtCharacter(GAME.chickenDamage);
-        }
+        const touched = this.level.enemies.filter(enemy => !enemy.isDead() && c.isColliding(enemy));
+        const kinds = touched.map(enemy => this.contactKind(c, enemy));
+        touched.forEach((enemy, i) => { if (kinds[i] === "stomp") this.stomp(enemy); });
+        if (kinds.includes("hurt") && !kinds.includes("stomp")) this.hurtCharacter(GAME.chickenDamage);
     }
 
 
     /**
-     * Is Pepe landing on the head of the enemy? He must fall, be above the enemy and hit its middle part.
+     * What kind of touch is this? Pepe must cover at least 30 % of the enemy's width, otherwise it is only a graze and nothing
+     * happens (a jump beside the enemy). With enough overlap, feet in the upper part of the enemy are a stomp only while Pepe
+     * is FALLING; while he is still rising (just jumped up beside the enemy) nothing happens, so an enemy never dies from a
+     * jump that started next to it. Anything lower down is a hit from the side.
      * @param {Character} c the player
      * @param {Chicken} enemy the enemy
-     * @returns {boolean} true for a jump on the head
+     * @returns {"stomp"|"graze"|"hurt"} kind of touch
      */
-    isStomp(c, enemy) {
-        const a = c.getBox(), b = enemy.getBox(), middle = (a.left + a.right) / 2;
-        return c.isFalling() && a.bottom < b.top + 60 && middle > b.left && middle < b.right;
+    contactKind(c, enemy) {
+        const a = c.getBox(), b = enemy.getBox();
+        const overlap = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+        if (overlap < (b.right - b.left) * GAME.stompOverlap) return "graze";
+        if (a.bottom >= b.top + (b.bottom - b.top) * GAME.stompZone) return "hurt";
+        return c.speedY <= 0 ? "stomp" : "graze";
     }
 
 
@@ -199,7 +204,7 @@ class World {
     /** The awake boss touches Pepe. */
     checkBossContact() {
         const boss = this.level.boss;
-        if (boss.awake && !boss.isDead() && !this.character.isDead() && this.character.isColliding(boss)) this.hurtCharacter(GAME.bossDamage);
+        if (boss.awake && !boss.isDead() && !this.character.isDead() && this.character.isColliding(boss)) this.hurtCharacter(boss.isDashing() ? GAME.bossDashDamage : GAME.bossDamage);
     }
 
 
@@ -233,7 +238,7 @@ class World {
         this.sound.play("splash");
         if (target instanceof Endboss) {
             target.awake = true;
-            if (target.hit(GAME.bottleDamage)) this.sound.play("bossHit");
+            if (target.hit(GAME.bossBottleDamage)) this.sound.play("bossHit");
             return;
         }
         target.die();
@@ -245,7 +250,7 @@ class World {
     checkPickups() {
         const c = this.character;
         this.level.coins = this.collect(this.level.coins, () => true, () => { c.coins++; this.sound.play("coin"); });
-        this.level.bottles = this.collect(this.level.bottles, () => c.bottles < GAME.bottleMax, () => { c.bottles++; this.sound.play("bottleCollect"); });
+        this.level.bottles = this.collect(this.level.bottles, () => c.bottles < GAME.bottleMax, () => { c.bottles++; this.sound.play("bottleCollect"); }, c.groundOffset);
     }
 
 
@@ -253,11 +258,12 @@ class World {
      * @param {Collectable[]} list things lying in the level
      * @param {function(): boolean} canCollect true when Pepe may take one
      * @param {function(): void} onCollect what happens for each thing taken
+     * @param {{top: number, bottom: number, left: number, right: number}} [offset] Pepe's empty borders for this touch
      * @returns {Collectable[]} the things that are still there
      */
-    collect(list, canCollect, onCollect) {
+    collect(list, canCollect, onCollect, offset) {
         return list.filter(item => {
-            const taken = !this.character.isDead() && canCollect() && this.character.isColliding(item);
+            const taken = !this.character.isDead() && canCollect() && this.character.isColliding(item, offset);
             if (taken) onCollect();
             return !taken;
         });
