@@ -18,7 +18,8 @@ class ThrowableObject extends MovableObject {
         this.y = y;
         this.groundY = GAME.feetY - 354 * 0.3;
         this.direction = direction;
-        this.speedY = 5;
+        this.speedY = GAME.throwSpeedY;
+        this.acceleration = GAME.throwGravity;
         this.loadImages([...FRAMES.bottle.rotation, ...FRAMES.bottle.splash]);
         this.img = this.imageCache[FRAMES.bottle.rotation[0]];
     }
@@ -27,7 +28,7 @@ class ThrowableObject extends MovableObject {
     /** One tick: fly (or play the splash). */
     update() {
         if (this.splashed) return this.updateSplash();
-        this.x += 11 * this.direction;
+        this.x += GAME.throwSpeedX * this.direction;
         this.y -= this.speedY;
         this.speedY -= this.acceleration;
         this.playAnimation(FRAMES.bottle.rotation, 4);
