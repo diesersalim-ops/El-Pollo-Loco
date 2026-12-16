@@ -8,6 +8,10 @@
   --color-cream: #fff4d6;
   --color-sky: #0a9fc8;
   --color-ground: #8c4a1c;
+  --color-horizon: #efd4a5;
+  --color-sand: #f7be64;
+  --color-ground-mid: #b76127;
+  --color-ground-dark: #994409;
   --color-white: #ffffff;
   --color-black: #000000;
   --color-overlay: rgba(0, 0, 0, 0.6);
@@ -21,10 +25,24 @@
   --font-size-title: 36px;
   --touch-target: 48px;
   --touch-button: 64px;
+  --stage-max: 1280px;
+  --stage-width: min(100vw, calc(100vh * 16 / 9), var(--stage-max));
   --radius: 14px;
   --gap: 12px;
   --page-padding: 16px;
 
   /* Time: clickable things animate between 75 and 125 ms */
   --transition: 100ms ease-in-out;
+}
+
+/* The stage follows the visible height on phones (dynamic viewport units), where they exist. */
+@supports (height: 100dvh) {
+  :root {
+    --stage-width: min(100vw, calc(100dvh * 16 / 9), var(--stage-max));
+  }
+}
+
+/* The canvas is 1280 x 720: on big screens (4K) it stays that size instead of being stretched. Fullscreen lifts the limit. */
+:root:fullscreen {
+  --stage-max: 100vw;
 }
