@@ -25,8 +25,9 @@
   --font-size-title: 36px;
   --touch-target: 48px;
   --touch-button: 64px;
-  --stage-max: 1280px;
-  --stage-width: min(100vw, calc(100vh * 16 / 9), var(--stage-max));
+  --stage-aspect: 1.7778;
+  --stage-max: calc(1080px * var(--stage-aspect));
+  --stage-width: min(100vw, calc(100vh * var(--stage-aspect)), var(--stage-max));
   --radius: 14px;
   --gap: 12px;
   --page-padding: 16px;
@@ -38,11 +39,11 @@
 /* The stage follows the visible height on phones (dynamic viewport units), where they exist. */
 @supports (height: 100dvh) {
   :root {
-    --stage-width: min(100vw, calc(100dvh * 16 / 9), var(--stage-max));
+    --stage-width: min(100vw, calc(100dvh * var(--stage-aspect)), var(--stage-max));
   }
 }
 
-/* The canvas is 1280 x 720: on big screens (4K) it stays that size instead of being stretched. Fullscreen lifts the limit. */
+/* On very big screens (4K) the canvas is at most 1080 px high instead of being stretched over the whole screen. Fullscreen lifts the limit. */
 :root:fullscreen {
   --stage-max: 100vw;
 }
