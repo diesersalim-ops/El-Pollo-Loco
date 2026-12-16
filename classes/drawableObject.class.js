@@ -51,10 +51,11 @@ class DrawableObject {
 
     /**
      * The hit box: the visible part of the image without the empty border.
+     * @param {{top: number, bottom: number, left: number, right: number}} [o] empty borders (default: the object's own offset)
      * @returns {{left: number, right: number, top: number, bottom: number}} box in world coordinates
      */
-    getBox() {
-        const o = this.offset, flip = this.otherDirection;
+    getBox(o = this.offset) {
+        const flip = this.otherDirection;
         return {
             left: this.x + (flip ? o.right : o.left),
             right: this.x + this.width - (flip ? o.left : o.right),
