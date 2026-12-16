@@ -63,7 +63,14 @@
   color: var(--color-brown);
   cursor: pointer;
   touch-action: none;
+  -webkit-tap-highlight-color: transparent;
   transition: background-color var(--transition);
+}
+
+/* No blue tap mark and no focus ring on the touch buttons: they only react to the finger (the pressed colour shows the tap). */
+.touch__button:focus,
+.touch__button:focus-visible {
+  outline: none;
 }
 
 .touch__button:active {
