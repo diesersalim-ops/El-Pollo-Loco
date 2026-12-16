@@ -4,6 +4,7 @@ class Character extends MovableObject {
     height = 432;
     speed = GAME.characterSpeed;
     offset = { top: 188, bottom: 12, left: 45, right: 50 };
+    groundOffset = { top: 188, bottom: 12, left: 45, right: 60 };
     idleTicks = 0;
     coins = 0;
     bottles = 0;
@@ -91,7 +92,7 @@ class Character extends MovableObject {
     }
 
 
-    /** @returns {boolean} true when the dead animation has finished */
+    /** @returns {boolean} true when the dead animation finished */
     isDeadFinished() {
         return this.isDead() && this.animTick > FRAMES.character.dead.length * 10;
     }
