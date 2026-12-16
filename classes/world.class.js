@@ -270,6 +270,12 @@ class World {
     }
 
 
+    /** The view got wider or narrower: the boss bar stays at the right edge. */
+    fitBars() {
+        this.bossBar.x = GAME.width - 258;
+    }
+
+
     /** The camera follows Pepe but stays inside the level. */
     updateCamera() {
         const farthest = -(GAME.levelEnd - GAME.width);
