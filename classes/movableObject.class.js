@@ -39,10 +39,11 @@ class MovableObject extends DrawableObject {
     /**
      * Do the hit boxes of both objects overlap?
      * @param {DrawableObject} other the other object
+     * @param {{top: number, bottom: number, left: number, right: number}} [offset] own empty borders (default: the normal ones)
      * @returns {boolean} true when they touch
      */
-    isColliding(other) {
-        const a = this.getBox(), b = other.getBox();
+    isColliding(other, offset = this.offset) {
+        const a = this.getBox(offset), b = other.getBox();
         return a.right > b.left && a.left < b.right && a.bottom > b.top && a.top < b.bottom;
     }
 
